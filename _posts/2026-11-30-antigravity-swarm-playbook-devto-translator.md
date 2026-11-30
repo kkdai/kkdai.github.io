@@ -8,7 +8,7 @@ category:
 tags: ["Antigravity", "Swarm", "agy", "Multi-Agent", "Golang", "Gemini", "CI/CD", "GitHub Actions", "Dev.to", "agy-swarm-playbook"]
 ---
 
-![](assets/pasted-20261130-141939.png)
+![Antigravity Swarm Board](../images/antigravity-swarm-board-20261130.png)
 (參考 : [agy-swarm-playbook](https://github.com/kazunori279/agy-swarm-playbook))
 
 # 前情提要
