@@ -62,6 +62,29 @@ header: Useful Tools
 
 <div class="tool-card">
   <div class="tool-header">
+    <h3 class="tool-title">✒️ Kalamos</h3>
+    <div class="tool-links">
+      <a href="https://www.evanlin.com/Kalamos/" target="_blank"><i class="fa fa-external-link"></i> 產品頁</a>
+      <a href="https://github.com/kkdai/Kalamos/releases/latest" target="_blank"><i class="fa fa-download"></i> 下載</a>
+      <a href="https://github.com/kkdai/Kalamos" target="_blank"><i class="fa fa-github"></i> GitHub</a>
+      <a href="https://www.evanlin.com/kalamos-0-10-0-release/" target="_blank"><i class="fa fa-file-text-o"></i> 說明文章</a>
+    </div>
+  </div>
+  <p class="tool-description">
+    一款單機、好用、簡潔的 Typora 風格 Markdown 編輯器，支援 macOS 與 Windows，免費開源、不需要帳號，存下來的仍然是乾淨的 <code>.md</code> 純文字檔。即時預覽、多分頁、Cmd+P 快速開檔、數學公式與 Mermaid 圖表、PDF 匯出都有；本機版本歷史與外部修改偵測讓檔案不怕被覆蓋，App 內也能直接自動更新。這是我目前主力維護、每天在用的工具。
+  </p>
+  <div class="tool-tags">
+    <span class="tag">Tauri</span>
+    <span class="tag">Rust</span>
+    <span class="tag">TypeScript</span>
+    <span class="tag">CodeMirror</span>
+    <span class="tag">macOS</span>
+    <span class="tag">Windows</span>
+  </div>
+</div>
+
+<div class="tool-card">
+  <div class="tool-header">
     <h3 class="tool-title">🎥 YouTube Channel ID Finder</h3>
     <div class="tool-links">
       <a href="https://youtube-channel-id-finder-660825558664.europe-west1.run.app/" target="_blank"><i class="fa fa-external-link"></i> 線上使用</a>
