@@ -1,5 +1,6 @@
 ---
 layout: post
+date: 2026-12-13 01:00:00 +0800
 title: "[Kalamos 開發過程] 用 pstack 讓 Kalamos 變得更可靠：從 0.15.0 事故出發，用 /correct、TLA+ 與 verify skill 把教訓變成結構，一路修到 0.15.3 與 0.16.0"
 description: "Kalamos 的 0.15.0 啟動後完全無法開啟檔案：錯誤只會出現在正式 build，單元與 e2e 測試全綠，真實 App 煙霧測試其實早就抓到了，但合併流程沒有把它當成必要條件。這篇記錄我之後怎麼用 pstack 的三個 skill 處理：/correct 把 6 類反覆出現的錯誤變成強制機制、/create-formal-verification-skill 用 TLA+ 為存檔安全建模（5 個 property、約 50 萬個狀態，找到 2 個 bug）、/create-verification-skill 讓 agent 驅動真實 App 並留下證據。重點放在流程：找到問題、重現、修好、模型轉為 pass、在真實 App 模擬當機（#200 → 0.15.3），以及修完之後怎麼確保不會再犯。也誠實寫出踩到的坑：TLA+ 的 sync commit 碰上 squash 合併卡住發版（#207、#208）、pgrep 誤判，以及 Rust target 資料夾把硬碟塞滿。"
 category:
