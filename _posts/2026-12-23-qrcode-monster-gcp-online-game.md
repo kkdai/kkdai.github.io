@@ -13,15 +13,15 @@ tags: ["Google Cloud", "Cloud Run", "Firestore", "Cloud Build", "WebSocket", "IA
 
 # 前情提要
 
-曾經在年輕的時代玩過一個 Windows 的桌面小遊戲，是可以拉著任何的 App Icon 進去裡面，就可以開始兩個任意的決鬥的有趣小遊戲。 當時甚至為了讓自己的 Icon 越來越強，還去四處找 Icon 甚至是自己畫出 Icon  拉入遊戲。（別問我當出畫面在哪～真的太久遠了）。
+年輕的時候，我玩過一個 Windows 桌面小遊戲：把任意兩個 App 的 icon 拉進去，它們就會開始決鬥。
 
-之前 AI Coding 盛行，就想說打造一個可以將大家隨身都可以找到的東西，來當作小怪獸。那就拿「QR Code」吧。 但是當初不太理解遊戲的框架，無法打造出一個看起來像是遊戲的框架。 一年多後，最近我把專案撿回來重寫。掃一張 QR Code，就會遇到由它決定的怪獸，可以收服、培養、進化，還能開房號跟朋友即時對戰。
+AI Coding 盛行之後，我也想做一個類似的東西，把大家身邊隨手找得到的東西變成小怪獸，最後選了 QR Code。一年多前做過第一版，但那時還不太懂遊戲的框架，做出來不像遊戲。最近我把它撿回來重寫，就是這個 **QR Code Monster**：掃一張 QR Code，就會遇到由它決定的怪獸，可以收服、培養、進化，還能開房號跟朋友即時對戰。
 
 手機瀏覽器打開就能玩：**<https://qrcode-monster-7kgjeae4ka-de.a.run.app>**
 
 它是一個小型的線上遊戲，有即時連線、有存檔、要有 HTTPS，但我不想為它養一台機器。這篇主要記錄它怎麼放上 Google Cloud，每個服務負責什麼、為什麼這樣選。只想玩的話，直接跳到最後一節。
 
-開發上我讓 Claude Code 當 PM，底下用多個 Claude Code（Sonnet 5.6）pane 分工。這次重點不在這裡，就帶過。
+開發上我讓 Claude Code 當 PM，底下用多個 Claude Code（Sonnet 5.6）pane 分工。這次的重點不在這裡，就簡單帶過。
 
 ---
 
@@ -29,13 +29,13 @@ tags: ["Google Cloud", "Cloud Run", "Firestore", "Cloud Build", "WebSocket", "IA
 
 ## 初心
 
-第一版是 2025-11-21 開始的，React + Express + SQLite。當時 README 寫的想法是「將現實世界的 QR Code 與虛擬遊戲結合」、「每個 QR Code 對應唯一的怪獸」。2025-12-08 接上 Firestore 之後就停下來了。
+那個 Windows 小遊戲有趣的地方，是任何 icon 都能拉進去打。當時為了讓自己的 icon 越來越強，我還四處去找 icon，甚至自己畫一個拉進遊戲。（別問我當初的畫面在哪，真的太久遠了。）
 
-曾經在年輕的時代玩過一個 Windows 的桌面小遊戲，是可以拉著任何的 App Icon 進去裡面，就可以開始兩個任意的決鬥的有趣小遊戲。 當時甚至為了讓自己的 Icon 越來越強，還去四處找 Icon 甚至是自己畫出 Icon  拉入遊戲。（別問我當出畫面在哪～真的太久遠了）。
+後來 AI Coding 盛行，我就想：如果把大家隨手都找得到的東西變成小怪獸，會是什麼？那就拿「QR Code」吧。
 
-之前 AI Coding 盛行，就想說打造一個可以將大家隨身都可以找到的東西，來當作小怪獸。那就拿「QR Code」吧。 掃一張 QR Code，就會遇到由它決定的怪獸，可以收服、培養、進化，還能開房號跟朋友即時對戰。
+第一版從 2025-11-21 開始，用的是 React + Express + SQLite。當時的 README 寫著「將現實世界的 QR Code 與虛擬遊戲結合」、「每個 QR Code 對應唯一的怪獸」。但我那時不太理解遊戲的框架，做出來比較像一個可以新增、查詢怪獸的網頁，沒什麼遊戲感。2025-12-08 接上 Firestore 之後，就停下來了。
 
-舊版是一個可以新增、查詢怪獸的網頁，玩起來沒有遊戲感。2026-12-22 我整個重寫，目標很明確：可以試玩的 POC、有怪獸收集 RPG 的完整遊戲感、能線上對戰。
+2026-12-22 我決定整個重寫，目標很明確：做出可以試玩的 POC，要有怪獸收集 RPG 的完整遊戲感，還要能線上對戰。
 
 重寫時定了三個設計支柱：
 
@@ -45,7 +45,7 @@ tags: ["Google Cloud", "Cloud Run", "Firestore", "Cloud Build", "WebSocket", "IA
 
 ## 怎麼玩
 
-開局從火、水、木三隻初始怪獸挑一隻，之後在小鎮走動、到草叢打怪、挑戰訓練家，或是按「掃描」對著 QR Code。
+開局從火、水、木三隻初始怪獸挑一隻，之後可以在小鎮走動、到草叢打怪、挑戰訓練家，或是按「掃描」對準身邊的 QR Code。
 
 ![小鎮、招式選單、封印框收服、進化](../images/qrcode-monster-gameplay.png)
 
@@ -57,7 +57,7 @@ tags: ["Google Cloud", "Cloud Run", "Firestore", "Cloud Build", "WebSocket", "IA
 
 ![掃到的珍奶杯、插頭貓，以及兩人線上對戰](../images/qrcode-monster-battle-pvp.png)
 
-第二世代剛加入了 32 個新家族，左邊是其中火、水兩個屬性，右邊是椒殼蟹的三個進化階段：
+最近剛加入第二世代的 32 個新家族。左邊是其中的火、水兩個屬性，右邊是椒殼蟹的三個進化階段：
 
 ![新夥伴圖鑑與椒殼蟹的進化](../images/qrcode-monster-newcomers.png)
 
@@ -65,7 +65,7 @@ tags: ["Google Cloud", "Cloud Run", "Firestore", "Cloud Build", "WebSocket", "IA
 
 # 二、系統框架
 
-整個專案是 npm workspaces，三個部分：
+整個專案用 npm workspaces 管理，分成三個部分：
 
 | 目錄 | 內容 | 技術 |
 | :--- | :--- | :--- |
@@ -77,9 +77,9 @@ tags: ["Google Cloud", "Cloud Run", "Firestore", "Cloud Build", "WebSocket", "IA
 
 **QR 原文不離開手機。** 瀏覽器用 `crypto.subtle` 算出 `SHA-256("qrm1:" + QR 文字)`，伺服器只收這串 hash。QR 裡可能是 Wi-Fi 密碼或個資，我不想碰。屬性、稀有度、家族、招式全部從這串 hash 推導，所以同一張 QR 永遠是同一隻。
 
-**戰鬥由伺服器裁定。** 前端程式一定會被下載到玩家的瀏覽器，不能當秘密。傷害、捕捉、獎勵、每日上限都在伺服器算。打電腦和打真人用同一個 `BattleRoom`，差別只在第二個座位是 AI 還是玩家。
+**戰鬥由伺服器裁定。** 前端程式一定會被下載到玩家的瀏覽器，不能當秘密。傷害、捕捉、獎勵、每日上限都在伺服器算。打電腦和打真人用同一個 `BattleRoom`，差別只在對手是 AI 還是玩家。
 
-**存檔只有一個介面。** 本機開發寫檔案（`FileStore`），設了環境變數 `FIRESTORE_DATABASE` 就改用 Firestore（`FirestoreStore`），遊戲邏輯不用知道差別。
+**存檔只有一個介面。** 本機開發寫檔案（`FileStore`），設了環境變數 `FIRESTORE_DATABASE` 就改用 Firestore（`FirestoreStore`），遊戲邏輯不必知道存在哪裡。
 
 ---
 
@@ -120,7 +120,7 @@ flowchart TB
 | Cloud Build | 建置並推送映像 | 本機不用跑 Docker |
 | IAM | 限制伺服器能碰的東西 | 專案裡還有別的東西，不能讓它全部讀得到 |
 | Cloud Logging | build log 和執行紀錄 | 預設就接好了 |
-| Billing Budgets | 花超過就寄信 | 個人專案怕忘記 |
+| Billing Budgets | 花費到門檻就寄信 | 個人專案怕忘記 |
 
 ## 1. Cloud Run：一個容器做三件事
 
@@ -165,7 +165,7 @@ gcloud run deploy qrcode-monster --project=YOUR_PROJECT_ID --region=asia-east1 \
 
 客戶端斷線後從 0.5 秒開始重試，每次加倍，最多 5 秒。唯一不重連的情況是收到 close code `4000`，代表同一個帳號在別的地方登入了。
 
-伺服器這邊，Cloud Run 送出 `SIGTERM` 後 10 秒就會強制結束容器，所以關機流程最多等進行中的請求 5 秒。Dockerfile 用 exec form 啟動，讓 node 是 PID 1，才收得到訊號：
+伺服器這邊，Cloud Run 送出 `SIGTERM` 後 10 秒就會強制結束容器，所以我的關機流程最多只等進行中的請求 5 秒。Dockerfile 用 exec form 啟動，讓 node 是 PID 1，才收得到訊號：
 
 ```dockerfile
 USER node
@@ -201,7 +201,7 @@ async update<T>(id: string, change: (draft: PlayerSave) => T): Promise<T> {
 
 代價是中途重啟會丟掉那一場。對三分鐘一輪的遊戲，我可以接受。
 
-存檔在雲端，但你是誰是靠瀏覽器裡的一組 token。伺服器只存它的 SHA-256。清掉網站資料，進度就找不回來了。
+存檔在雲端，但辨識玩家靠的是瀏覽器裡的一組 token，伺服器只存它的 SHA-256。清掉網站資料，進度就找不回來了。
 
 ## 3. Artifact Registry 與 Cloud Build：只負責做映像
 
@@ -269,7 +269,7 @@ role 是掛在專案層級的，如果沒有 condition，它可以讀寫專案�
 
 ## 5. Cloud Logging：出事了看這裡
 
-這個我沒有做任何設定。容器寫到 stdout / stderr 的東西會自動進 Cloud Logging，Cloud Build 的 log 也在同一個地方（`CLOUD_LOGGING_ONLY`）。部署完有問題就去翻。
+這部分幾乎不用設定。容器寫到 stdout / stderr 的東西會自動進 Cloud Logging，Cloud Build 的 log 也在同一個地方（`CLOUD_LOGGING_ONLY`）。部署完有問題，先來這裡翻。
 
 伺服器只記非預期的錯誤。客戶端送壞資料的那種錯誤可能帶著請求內容，所以不寫進 log。
 
@@ -328,7 +328,7 @@ role 是掛在專案層級的，如果沒有 condition，它可以讀寫專案�
 
 # 小結
 
-這次放上 GCP，幾個我覺得值得帶走的地方：
+這次把遊戲放上 GCP，有幾點我覺得值得記下來：
 
 - 小型即時遊戲用一個 Cloud Run 服務就能起步，代價是 `max-instances=1`，戰鬥狀態撐不過重啟。
 - WebSocket 要注意三個數字：`concurrency`、`timeout`、關機的 10 秒。客戶端重連一定要做。
@@ -336,4 +336,4 @@ role 是掛在專案層級的，如果沒有 condition，它可以讀寫專案�
 - 權限拆開：建置的不能部署，執行的只能碰自己的 database。
 - 預算警示是提醒，不是煞車。
 
-原始碼目前沒有公開。遊戲是開著的，歡迎來玩，有問題也歡迎告訴我！
+原始碼目前沒有公開。不過遊戲已經上線了，歡迎來玩，有問題也歡迎告訴我！
