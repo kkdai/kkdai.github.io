@@ -46,6 +46,7 @@ header: Useful Tools
     margin-bottom: 15px;
   }
   .tool-tags {
+    clear: both;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -74,7 +75,10 @@ header: Useful Tools
   }
   .tool-shot {
     display: block;
-    margin-bottom: 15px;
+    float: left;
+    width: 25%;
+    min-width: 220px;
+    margin: 0 16px 10px 0;
     border: 1px solid #e1e4e8;
     border-radius: 6px;
     background-color: #f6f8fa;
@@ -85,6 +89,13 @@ header: Useful Tools
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: contain;
+  }
+  @media (max-width: 575.98px) {
+    .tool-shot {
+      float: none;
+      width: 100%;
+      margin-right: 0;
+    }
   }
 </style>
 
