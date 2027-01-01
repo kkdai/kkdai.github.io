@@ -85,6 +85,27 @@ header: Useful Tools
 
 <div class="tool-card">
   <div class="tool-header">
+    <h3 class="tool-title">🥊 QRCode Fighter</h3>
+    <div class="tool-links">
+      <a href="https://qrcode-fighter-7kgjeae4ka-de.a.run.app/" target="_blank"><i class="fa fa-external-link"></i> 線上試玩</a>
+      <a href="https://qrcode-fighter-7kgjeae4ka-de.a.run.app/guide.html" target="_blank"><i class="fa fa-book"></i> 遊戲說明</a>
+      <a href="https://github.com/kkdai/qrcode-fighter" target="_blank"><i class="fa fa-github"></i> GitHub</a>
+    </div>
+  </div>
+  <p class="tool-description">
+    掃描身邊的 QR Code，就能得到一名專屬格鬥家的網頁對戰遊戲。同一個 QR Code 永遠會得到同一名角色，共有 6 名原創角色，配色、招式組合、HP／ATK／DEF 都由 QR Code 決定。可以打電腦累積經驗升級，也可以兩個人在同一台裝置對打，或把角色做成挑戰卡 QR Code 傳給朋友。手機和電腦的瀏覽器都能玩，不用安裝；手上沒有 QR Code 時，可以先用內建的免費範例開始。
+  </p>
+  <div class="tool-tags">
+    <span class="tag">TypeScript</span>
+    <span class="tag">Canvas</span>
+    <span class="tag">QR Code</span>
+    <span class="tag">Cloud Run</span>
+    <span class="tag">Firestore</span>
+  </div>
+</div>
+
+<div class="tool-card">
+  <div class="tool-header">
     <h3 class="tool-title">🎥 YouTube Channel ID Finder</h3>
     <div class="tool-links">
       <a href="https://youtube-channel-id-finder-660825558664.europe-west1.run.app/" target="_blank"><i class="fa fa-external-link"></i> 線上使用</a>
