@@ -106,6 +106,29 @@ header: Useful Tools
 
 <div class="tool-card">
   <div class="tool-header">
+    <h3 class="tool-title">👾 QR Code Monster</h3>
+    <div class="tool-links">
+      <a href="https://qrcode-monster-7kgjeae4ka-de.a.run.app/" target="_blank"><i class="fa fa-external-link"></i> 立即試玩</a>
+      <a href="https://qrcode-monster-7kgjeae4ka-de.a.run.app/about/" target="_blank"><i class="fa fa-info-circle"></i> 玩法介紹</a>
+      <a href="https://github.com/kkdai/qrcode-monster" target="_blank"><i class="fa fa-github"></i> GitHub</a>
+      <a href="https://www.evanlin.com/qrcode-monster-gcp-online-game/" target="_blank"><i class="fa fa-file-text-o"></i> 說明文章</a>
+    </div>
+  </div>
+  <p class="tool-description">
+    掃描生活中的 QR Code 就會遇見怪獸的像素風收集 RPG，同一個 QR Code 對所有人都是同一隻怪獸。收服之後可以培養、進化、帶著夥伴逛小鎮，也能用房號跟朋友即時對戰。手機瀏覽器打開就能玩，免費、免安裝、免註冊；QR Code 的原文不會離開手機。程式碼以 MIT 授權開源。
+  </p>
+  <div class="tool-tags">
+    <span class="tag">Phaser 3</span>
+    <span class="tag">TypeScript</span>
+    <span class="tag">Node.js</span>
+    <span class="tag">WebSocket</span>
+    <span class="tag">Cloud Run</span>
+    <span class="tag">Firestore</span>
+  </div>
+</div>
+
+<div class="tool-card">
+  <div class="tool-header">
     <h3 class="tool-title">🎥 YouTube Channel ID Finder</h3>
     <div class="tool-links">
       <a href="https://youtube-channel-id-finder-660825558664.europe-west1.run.app/" target="_blank"><i class="fa fa-external-link"></i> 線上使用</a>
