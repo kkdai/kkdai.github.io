@@ -111,7 +111,7 @@ header: Useful Tools
       <a href="https://github.com/kkdai/qrcode-fighter" target="_blank"><i class="fa fa-github"></i> GitHub</a>
     </div>
   </div>
-  <a class="tool-shot" href="/images/tools/qrcode-fighter.jpg" target="_blank"><img src="/images/tools/qrcode-fighter.jpg" alt="QRCode Fighter 截圖" loading="lazy"></a>
+  <a class="tool-shot" href="/images/tools/qrcode-fighter.jpg?v=2" target="_blank"><img src="/images/tools/qrcode-fighter.jpg?v=2" alt="QRCode Fighter 截圖" loading="lazy"></a>
   <p class="tool-description">
     掃描身邊的 QR Code，就能得到一名專屬格鬥家的網頁對戰遊戲。同一個 QR Code 永遠會得到同一名角色，共有 6 名寫實風格的原創角色（重甲騎士、精靈遊俠、弓箭手、獅族祭司、德魯伊、海民勇士），在石板街夜市對打，配色、招式組合、HP／ATK／DEF 都由 QR Code 決定。可以打電腦累積經驗升級，也可以兩個人在同一台裝置對打，或把角色做成挑戰卡 QR Code 傳給朋友。手機和電腦的瀏覽器都能玩，不用安裝；手上沒有 QR Code 時，可以先用內建的免費範例開始。
   </p>
